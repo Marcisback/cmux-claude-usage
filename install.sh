@@ -20,12 +20,14 @@ for f in statusline-tap.sh usage-sidebar.py clawd-import.py; do put "scripts/$f"
 chmod +x "$SCRIPTS/statusline-tap.sh" "$SCRIPTS/usage-sidebar.py" "$SCRIPTS/clawd-import.py"
 
 # Claude Code only runs ONE statusLine command. Take the slot only if it is free.
-[ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
+[ -f "$SETTINGS" ] || ( umask 077; echo '{}' > "$SETTINGS" )
 current=$(jq -r '.statusLine.command // empty' "$SETTINGS")
 if [ -z "$current" ]; then
-  cp "$SETTINGS" "$SETTINGS.$TS.bak"
-  jq --arg c "$TAP" '.statusLine = {type: "command", command: $c}' "$SETTINGS" > "$SETTINGS.tmp"
-  mv "$SETTINGS.tmp" "$SETTINGS"
+  # settings.json can hold secrets: keep its mode by writing back into the same file,
+  # and keep the backup and temp file private.
+  ( umask 077; cp "$SETTINGS" "$SETTINGS.$TS.bak"
+    jq --arg c "$TAP" '.statusLine = {type: "command", command: $c}' "$SETTINGS" > "$SETTINGS.tmp" )
+  cat "$SETTINGS.tmp" > "$SETTINGS" && rm -f "$SETTINGS.tmp"
   echo "statusLine set to $TAP"
 elif [ "$current" != "$TAP" ]; then
   cat <<MSG
