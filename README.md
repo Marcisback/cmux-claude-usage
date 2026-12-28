@@ -5,6 +5,13 @@ sidebar. It shows your **5-hour** and **weekly** limits as 20-cell meters with l
 countdowns, and an animated pixel Clawd who plays a little animation every 25 seconds and
 waves when you click him.
 
+<p align="center"><img src="media/demo.gif" width="250" alt="The usage meters filling from orange to red while Clawd plays an animation"></p>
+<p align="center"><a href="media/demo.mp4">Watch the mp4</a> (demo values; the real meters show your own usage)</p>
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="media/chart.png" width="200" alt="Clawd presenting a chart"> | <img src="media/ship.png" width="200" alt="Clawd carrying a SHIP box"> | <img src="media/rain.png" width="200" alt="Clawd under a rain cloud"> |
+
 It is built on cmux's own `workspaces` sidebar template, so the full workspace list
 (groups, drag and drop, rename, context menus) is still there, with the usage panel added.
 
